@@ -1,0 +1,761 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background: #020617;
+  border-bottom: 1px solid #1f2937;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.navbar nav a {
+  margin: 0 10px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.navbar nav a.active,
+.navbar nav a:hover {
+  color: #f9fafb;
+}
+
+.nav-actions .btn {
+  margin-left: 8px;
+}
+
+/* Cart styles */
+.cart-link {
+  position: relative;
+  margin-left: 8px;
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 18px;
+}
+
+.cart-icon {
+  font-size: 20px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #f97316;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Cart page styles */
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item {
+  background: #020617;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #1f2937;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item h3 {
+  margin: 0 0 10px 0;
+}
+
+.cart-item p {
+  margin: 5px 0;
+}
+
+.cart-total {
+  text-align: right;
+  margin: 20px 0;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid #4b5563;
+}
+
+.btn-outline:hover {
+  background: #111827;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  padding: 60px 40px;
+  background: radial-gradient(circle at top left, #0ea5e9, #020617);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #d1d5db;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-bar input,
+.search-bar select {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Sections */
+.section {
+  padding: 40px;
+}
+
+.section h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.section-alt {
+  background: #020617;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.car-card {
+  background: #020617;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #111827;
+}
+
+.car-img {
+  height: 140px;
+  border-radius: 10px;
+  background: #1f2937;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.price {
+  color: #f97316;
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 6px 0 10px;
+}
+
+/* Exchange features */
+.features {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 10px;
+}
+
+.feature {
+  background: #020617;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #111827;
+}
+
+.contact-message {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+.exchange-hero {
+  padding-top: 96px;
+}
+
+.exchange-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.exchange-form {
+  background: #101318;
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.exchange-form h2 {
+  margin-bottom: 8px;
+}
+
+.exchange-form p {
+  margin-bottom: 16px;
+  color: #9ca3af;
+}
+
+.exchange-side {
+  background: radial-gradient(circle at top, #1f2937, #05060a);
+  padding: 28px;
+  border-radius: 18px;
+  color: #f9fafb;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.exchange-side h3 {
+  margin-bottom: 12px;
+}
+
+.exchange-side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.exchange-side li {
+  margin-bottom: 8px;
+  padding-left: 18px;
+  position: relative;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.exchange-side li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #22c55e;
+}
+
+.exchange-highlight {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  font-size: 14px;
+}
+
+.exchange-highlight strong {
+  font-size: 20px;
+  display: block;
+  margin-top: 4px;
+  color: #4ade80;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .exchange-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* Footer */
+.footer {
+  padding: 16px 40px;
+  border-top: 1px solid #111827;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Login page */
+.auth-body {
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.auth-card {
+  width: min(420px, 95vw);
+  background: rgba(11, 17, 32, 0.9);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.auth-card h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.auth-form input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.auth-extra {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.auth-extra a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+/* Car details page image */
+.detail-img {
+  width: 150px;   /* jitna chhota chahiye, yahan number change karo */
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  margin: 20px auto;
+}
+/* Car details page layout */
+.car-detail-page {
+  max-width: 900px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* Car details main image */
+.detail-img {
+  width: 350px;     /* size yahin se control hoga */
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 20px;
+}
+.car-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+
+.car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.car-card {
+  flex: 1 1 30px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.car-card .detail-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.car-card .price {
+  font-weight: 600;
+  color: #e65100;
+}
+
+.car-card .meta {
+  color: #555;
+  font-size: 14px;
+}
+/* ===== Car details page ===== */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #05050a;
+  color: #fff;
+}
+
+.car-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Upar selected car ka box */
+.selected-car {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #12121c;
+  border-radius: 12px;
+  min-height: 180px;
+}
+
+.selected-car img {
+  width: 260px;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.selected-inner .price {
+  color: #e53935;
+  font-weight: 600;
+}
+
+.selected-inner .meta {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Neeche cards ka grid */
+.car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.car-card {
+  flex: 1 1 260px;
+  background: #f7f7f9;
+  color: #222;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+
+.car-card .detail-img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.car-card .price {
+  color: #e53935;
+  font-weight: 600;
+}
+
+.car-card .meta {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Request to reserve section */
+.request-section {
+  background: #12121c;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.request-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.request-section input,
+.request-section textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.request-section button {
+  align-self: flex-start;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #008cff;
+  color: #fff;
+  cursor: pointer;
+}
+/* Booking page layout */
+.booking-body {
+  background: #0b1120;
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Booking card */
+.booking-card {
+  margin-top: 40px;
+  background: #020617;
+  border-radius: 16px;
+  padding: 24px 28px;
+  border: 1px solid #1f2937;
+  width: 420px;
+}
+
+/* Heading */
+.booking-card h1 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+/* Form controls */
+.booking-card label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+/* Booking layout */
+.booking-body {
+  background: #0b1120;
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Center card */
+.booking-card {
+  margin-top: 40px;
+  background: #020617;
+  border-radius: 16px;
+  padding: 24px 28px;
+  border: 1px solid #1f2937;
+  width: 420px;
+}
+
+.booking-form-title {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* Inputs */
+.booking-card label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  margin-top: 4px;
+}
+/* Checkout / booking page center layout */
+.booking-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* left-right center */
+  align-items: center;     /* top-bottom center */
+}
+
+/* Jo outer card hai usko fixed width do */
+.booking-form {
+  width: 340px;
+  margin: 0;              /* extra margin hata do */
+}
+
+/* Accessory card container */
+.accessory-card,
+.product-card,
+.car-card img {          /* jo bhi class tum use kar rahe ho */
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;          /* image bahar na nikle */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+/* Accessories / product cards only */
+.car-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.home-hero-car {
+  width: 55%;
+  max-width: 70%;    /* full width lekin apne container ke andar */
+  height: 350px;           /* yahan se medium size set karo */
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.top-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.top-search-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.top-search-icon {
+  font-size: 18px;
+  margin-right: 8px;
+  color: #666;
+}
+
+.top-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  color: #222;
+}
+
+.top-search button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: #00b4ff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.top-search button:hover {
+  background: #0090cc;
+}
+.exchange-highlight strong {
+  font-weight: 700;
+  color: #00e676;
+}

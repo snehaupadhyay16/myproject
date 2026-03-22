@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Car Dealer | Exchange</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar same as home -->
+  <header class="navbar">
+    <div class="logo">CarDealer</div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="exchange.html" class="active">Exchange</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+        <span class="cart-icon">🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn">Register</a>
+    </div>
+  </header>
+
+
+  <section class="section exchange-hero">
+    <div class="exchange-layout">
+      
+
+      <div class="exchange-form">
+        <h2>Exchange Your Old Car</h2>
+        <p>Fill in your car details to get an instant valuation and best exchange offer.</p>
+
+        <form class="exchangeform" class="auth-form" style="max-width: 100%; margin-top: 20px;">
+          <label>
+            Your Name
+            <input type="text" placeholder="Full name" required /><br><br>
+          </label>
+
+          <label>
+            Mobile Number
+            <input id="Modelyear" type="number" placeholder="10-digit mobile" required /><br><br>
+          </label>
+
+          <label>
+            Car Brand & Model
+            <input type="text" placeholder="e.g. Maruti Swift VXI" required /><br><br>
+          </label>
+
+          <label>
+            Model Year
+            <input id="modelYear" type="number" placeholder="e.g. 2019" required /><br><br>
+          </label>
+
+          <label>
+            Approx. Kilometers Driven
+            <input id="kmsDriven" type="number" placeholder="e.g. 45000" required /><br><br>
+          </label>
+
+          <label>
+            Fuel Type
+            <select required>
+              <option value="">Select fuel type</option>
+              <option>Petrol</option>
+              <option>Diesel</option>
+              <option>CNG</option>
+              <option>Electric</option>
+            </select><br><br>
+          </label>
+
+          <label>
+            City
+            <input type="text" placeholder="Your city" required /><br><br>
+          </label>
+
+          <button type="button" class="btn btn-full" onclick="calculateExchange();">
+            Get Exchange Offer
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT: info card -->
+      <aside class="exchange-side">
+        <h3>Why Exchange With Us?</h3>
+        <ul>
+          <li>Instant online valuation based on live market prices.</li>
+          <li>Free home inspection by certified experts.</li>
+          <li>Paperwork & RC transfer handled end‑to‑end.</li>
+        </ul>
+
+        <div class="exchange-highlight">
+          <p>Average extra value vs offline dealers:</p>
+          <strong></strong>
+      </aside>
+    </div>
+  </section>
+  <footer class="footer">
+    <p>© 2025 CarDealer. All rights reserved.</p>
+  </footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>

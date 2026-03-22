@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Car Dealer | Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">CarDealer</div>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="car-details.html">Cars</a>
+      <a href="exchange.html">Exchange</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+        <span class="cart-icon">🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn">Register</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+  <div class="hero-content">
+    <h1>Find Your Perfect Car</h1>
+    <p>Buy, sell or exchange cars and book car services in one smart platform.</p>
+
+    <form class="top-search" onsubmit="goToSearch(event)">
+      <div class="top-search-inner">
+        <span class="top-search-icon">🔍</span>
+        <input
+          type="text"
+          id="homeSearch"
+          placeholder="Search cars or accessories"
+        />
+      </div>
+    </form>
+  </div>
+</section>
+  <!-- Featured Inventory -->
+  <section id="inventory" class="section">
+    <h2>Available Cars</h2>
+    <p class="section-subtitle">Browse featured cars ready for quick delivery.</p>
+
+    <div class="card-grid">
+      <article class="car-card">
+        <img src="images/car1.jpg" alt="Buy New Cars" class="home-hero-car" />
+        <h3>Buy New Cars</h3>
+        <p class="meta">2026  · Petrol · Automatic</p>
+        <button class="btn btn-small"
+                onclick="location.href='car-details.html?id=1'">
+          View Details
+        </button>
+      </article>
+
+          </div>
+  </section>
+
+  <!-- Cleaning / Detailing -->
+  <section id="cleaning" class="section section-alt">
+    <h2>Car Cleaning & Detailing</h2>
+
+    <div class="card-grid">
+      <article class="service-card">
+        <h3>Basic Wash</h3>
+        <p>Exterior foam wash, wheel clean and quick dry.</p>
+        <p class="price">₹399</p>
+        <a href="booking.html" class="btn btn-small service-btn">Book Now</a>
+      </article>
+
+      <article class="service-card">
+        <h3>Interior Deep Clean</h3>
+        <p>Dashboard, seats & floor deep cleaning for a fresh cabin.</p>
+        <p class="price">₹899</p>
+        <a href="booking.html" class="btn btn-small service-btn">Book Now</a>
+      </article>
+      
+
+      <article class="service-card">
+        <h3>Premium Detailing</h3>
+        <p>Full body wash, wax and tyre shine for showroom finish.</p>
+        <p class="price">₹1,599</p>
+        <a href="booking.html" class="btn btn-small service-btn">Book Now</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Exchange highlight -->
+  <section id="exchange" class="section section-alt">
+    <h2>Exchange Your Old Car</h2>
+    <p class="section-subtitle">
+      Get instant valuation, free inspection and best exchange offers.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Instant Valuation</h3>
+        <p>Enter car details and get a fair price estimate in seconds.</p>
+      </div>
+      <div class="feature">
+        <h3>Free Inspection</h3>
+        <p>Certified experts inspect your car at home or dealership.</p>
+      </div>
+      <div class="feature">
+        <h3>Paperwork Support</h3>
+        <p>RC transfer and loan closure handled by our team.</p>
+      </div>
+    </div>
+
+    <a href="exchange.html" class="btn">Start Exchange</a>
+  </section>
+
+  <!-- Accessories -->
+  <section class="section section-alt">
+    <h2>Buy Car Accessories</h2>
+
+    <div class="card-grid">
+      <article class="car-card">
+        <img src="images/accessories/seat-cover.jpg" alt="Seat Covers" class="car-img" />
+        <h3>Premium Seat Covers</h3>
+        <p class="price">₹3,499</p>
+        <p class="meta">Leather finish · Set of 4</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Premium Seat Covers','₹3,499')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/seat-cover1.jpg" alt="Seat Covers" class="car-img" />
+        <h3>Premium Seat Covers</h3>
+        <p class="price">₹3,599</p>
+        <p class="meta">Leather finish · Set of 4</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Premium Seat Covers','₹3,599')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/seat-cover2.jpg" alt="Seat Covers" class="car-img" />
+        <h3>Premium Seat Covers</h3>
+        <p class="price">₹3,999</p>
+        <p class="meta">Leather finish · Set of 4</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Premium Seat Covers','₹3,999')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/seat-cover3.jpg" alt="Seat Covers" class="car-img" />
+        <h3>Premium Seat Covers</h3>
+        <p class="price">₹2,999</p>
+        <p class="meta">Leather finish · Set of 4</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Premium Seat Covers','₹2,999')">
+          Buy Now
+        </button>
+      </article>
+
+      <article class="car-card">
+        <img src="images/accessories/floor-mat.jpg" alt="Floor Mats" class="car-img" />
+        <h3>All-weather Floor Mats</h3>
+        <p class="price">₹1,899</p>
+        <p class="meta">Universal · Waterproof</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('All-weather Floor Mats','₹1,899')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/floor-mat1.jpg" alt="Floor Mats" class="car-img" />
+        <h3>All-weather Floor Mats</h3>
+        <p class="price">₹1,999</p>
+        <p class="meta">Universal · Waterproof</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('All-weather Floor Mats','₹1,999')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/floor-mat2.jpg" alt="Floor Mats" class="car-img" />
+        <h3>All-weather Floor Mats</h3>
+        <p class="price">₹2,199</p>
+        <p class="meta">Universal · Waterproof</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('All-weather Floor Mats','₹2,199')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/floor-mat3.jpg" alt="Floor Mats" class="car-img" />
+        <h3>All-weather Floor Mats</h3>
+        <p class="price">₹1,799</p>
+        <p class="meta">Universal · Waterproof</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('All-weather Floor Mats','₹1,799')">
+          Buy Now
+        </button>
+      </article>
+
+      <article class="car-card">
+        <img src="images/accessories/tyre-inflator.jpg" alt="Tyre Inflator" class="car-img" />
+        <h3>Portable Tyre Inflator</h3>
+        <p class="price">₹2,799</p>
+        <p class="meta">12V · Digital display</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Portable Tyre Inflator','₹2,799')">
+          Buy Now
+        </button>
+      </article>
+      <article class="car-card">
+        <img src="images/accessories/tyre-inflator1.jpg" alt="Tyre Inflator" class="car-img" />
+        <h3>Portable Tyre Inflator</h3>
+        <p class="price">₹2,599</p>
+        <p class="meta">12V · Digital display</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Portable Tyre Inflator','₹2,599')">
+          Buy Now
+        </button>
+      </article>
+      <article class="car-card">
+        <img src="images/accessories/tyre-inflator2.jpg" alt="Tyre Inflator" class="car-img" />
+        <h3>Portable Tyre Inflator</h3>
+        <p class="price">₹2,999</p>
+        <p class="meta">12V · Digital display</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Portable Tyre Inflator','₹2,999')">
+          Buy Now
+        </button>
+      </article>
+<article class="car-card">
+        <img src="images/accessories/tyre-inflator3.jpg" alt="Tyre Inflator" class="car-img" />
+        <h3>Portable Tyre Inflator</h3>
+        <p class="price">₹2,299</p>
+        <p class="meta">12V · Digital display</p>
+        <button class="btn btn-small btn-full"
+                onclick="buyNow('Portable Tyre Inflator','₹2,299')">
+          Buy Now
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: support@cardealer.com · Phone: +91-98765-43210</p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 CarDealer. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module">
+  import { addToCart, updateCartCount } from "./script.js";
+
+  function goToSearch(e) {
+    e.preventDefault();
+    const q = document.getElementById("homeSearch").value.trim();
+    const encoded = encodeURIComponent(q);
+    window.location.href = `search.html?q=${encoded}`;
+  }
+
+  function buyNow(product, price) {
+    addToCart(product, price);
+  }
+
+  // Make functions global for inline handlers
+  window.goToSearch = goToSearch;
+  window.buyNow = buyNow;
+  window.addToCart = addToCart;
+
+  // Initialize cart count on load
+  updateCartCount();
+
+  (async function initNavbarAuth() {
+    try {
+      const { auth } = await import("./firebase.js");
+      const { onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+      onAuthStateChanged(auth, (user) => {
+        const navActions = document.querySelector(".nav-actions");
+        if (!navActions) return;
+        if (user) {
+          navActions.innerHTML = `
+            <span class="user-greeting">Hello, ${user.displayName || "User"}</span>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+              <span class="cart-icon">🛒</span>
+              <span id="cart-count" class="cart-count">0</span>
+            </a>
+            <a href="#" id="logoutBtn" class="btn btn-outline">Logout</a>
+          `;
+          document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+            e.preventDefault();
+            await signOut(auth);
+            location.reload();
+          });
+        } else {
+          navActions.innerHTML = `
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+              <span class="cart-icon">🛒</span>
+              <span id="cart-count" class="cart-count">0</span>
+            </a>
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn">Register</a>
+          `;
+        }
+        updateCartCount();
+      });
+    } catch (err) {
+      console.warn("Auth UI skipped:", err);
+      updateCartCount();
+    }
+  })();
+  </script>
+  <script>
+  // Fallback for buyNow if module not loaded
+  window.buyNow = window.buyNow || function(product, price) {
+    if (window.addToCart) {
+      window.addToCart(product, price);
+    } else {
+      alert('Cart system loading... Please try again.');
+    }
+  };
+  </script>
+</body>
+</html>

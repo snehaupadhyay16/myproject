@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Dealer | Register</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1>Register</h1>
+    <p class="auth-subtitle">
+      Create an account to manage your bookings and car listings.
+    </p>
+
+    <form class="auth-form" id="registerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Your full name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-container">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            aria-label="Show password"
+          >
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm your password"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-full">
+        Register
+      </button>
+    </form>
+
+    <div class="auth-extra">
+      Already have an account?
+      <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module">
+  import { auth, db } from "./firebase.js";
+  import { createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const registerForm = document.getElementById('registerForm');
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get('product') || '';
+  const price = params.get('price') || '';
+  const redirect = params.get('redirect') || 'index.html';
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // already logged in, redirect user to chosen route
+      if (redirect.includes('booking.html')) {
+        window.location.href = `${redirect}?product=${encodeURIComponent(product)}&price=${encodeURIComponent(price)}`;
+      } else {
+        window.location.href = redirect;
+      }
+    }
+  });
+
+  registerForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = registerForm.name.value.trim();
+    const email = registerForm.email.value.trim();
+    const password = registerForm.password.value;
+    const confirmPassword = registerForm.confirmPassword.value;
+
+    if (password !== confirmPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+
+    if (name && email && password) {
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Update display name
+        await updateProfile(user, { displayName: name });
+
+        // Store additional user data in Firestore
+        await setDoc(doc(db, "users", user.uid), {
+          name: name,
+          email: email,
+          createdAt: new Date()
+        });
+
+        alert('Registration successful! Please login.');
+        const q = `?redirect=${encodeURIComponent(redirect)}&product=${encodeURIComponent(product)}&price=${encodeURIComponent(price)}`;
+        window.location.href = 'login.html' + q;
+      } catch (error) {
+        let msg = 'Registration failed. Please try again.';
+        if (error.code === 'auth/email-already-in-use') {
+          msg = 'Email is already registered. Please login instead.';
+        } else if (error.code === 'auth/weak-password') {
+          msg = 'Password is too weak. Use 6+ chars with letters and numbers.';
+        } else if (error.code === 'auth/invalid-email') {
+          msg = 'Invalid email format. Please enter a valid email.';
+        }
+        alert(msg + ' (' + error.message + ')');
+      }
+    } else {
+      alert('Please fill all fields');
+    }
+  });
+  </script>
+</body>
+</html></content>
+<parameter name="filePath">

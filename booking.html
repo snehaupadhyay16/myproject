@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Service Booking</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="booking-body">
+  <div class="booking-card">
+    <h2 class="booking-form-title">Book Your Order</h2>
+
+    <!-- FORM yahin se start hota hai -->
+    <form class="booking-form" id="checkoutForm">
+      <label>
+        Full Name
+        <input type="text" name="name" required /><br><br>
+      </label>
+
+      <label>
+        Phone Number
+        <input type="tel" name="phone" required /><br><br>  
+      </label>
+
+      <label>
+        Address
+        <textarea name="address" rows="3" required></textarea><br><br>  
+      </label>
+
+      <label>
+        City 
+        <input type="text" name="city" required /><br><br>
+      </label>
+
+      <label>
+        Payment Mode
+        <select name="payment" required>
+          <option value="">Select payment</option>
+          <option>Cash on Delivery</option>
+          <option>UPI</option>
+          <option>Credit / Debit Card</option>
+        </select>
+      </label>
+
+      <!-- Submit button FORM ke andar hi rahega -->
+      <button type="submit" class="btn btn-small">
+        Confirm Order
+      </button>
+    </form>
+    <!-- Yahin form close hota hai -->
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module">
+  import { auth, db } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { addDoc, collection } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // Check if user is logged in
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = 'login.html?redirect=booking.html' + window.location.search;
+    }
+  });
+
+  // URL se product & price lo (agar chahiye)
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get('product') || 'Selected product';
+  const price = params.get('price') || '';
+
+  const form = document.getElementById('checkoutForm');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const bookingData = {
+      name: formData.get('name'),
+      phone: formData.get('phone'),
+      address: formData.get('address'),
+      city: formData.get('city'),
+      payment: formData.get('payment'),
+      product: product,
+      price: price,
+      userId: auth.currentUser.uid,
+      timestamp: new Date()
+    };
+
+    try {
+      // Store in Firestore
+      await addDoc(collection(db, "bookings"), bookingData);
+
+      const p = encodeURIComponent(product);
+      const pr = encodeURIComponent(price);
+
+      // Confirm page par redirect
+      window.location.href = `order-confirmed.html?product=${p}&price=${pr}`;
+    } catch (error) {
+      alert('Booking failed: ' + error.message);
+    }
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Order Success - CarDealer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="booking-body">
+  <div class="booking-card">
+    <h2 class="booking-form-title">Order Confirmed!</h2>
+    <p>Your <span id="pName"></span> order has been placed successfully.</p>
+    <p>Amount: <strong id="pPrice"></strong></p>
+    <button type="submit" class="btn btn-small">
+      Confirm Order
+    </button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('pName').textContent =
+      params.get('product') || 'Selected product';
+    document.getElementById('pPrice').textContent =
+      params.get('price') || '';
+      setTimeout(function() {
+        window.location.href = 'index.html'; 
+      }, 3000);
+      </script>
+</body>
+</html>

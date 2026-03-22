@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Checkout - CarDealer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="booking-page">
+  <div class="booking-card">
+    <h2 class="booking-form-title">Complete Your Order</h2>
+
+    <p><strong>Product:</strong> <span id="pName"></span></p>
+    <p><strong>Price:</strong> <span id="pPrice"></span></p>
+    <hr/>
+<form class="booking-form" id="checkoutForm">
+    <label>
+      Full Name
+      <input type="text" name="name" required /><br><br>
+    </label>
+
+    <label>
+      Phone Number
+      <input type="tel" name="phone" required /><br><br>
+    </label>
+
+    <label>
+      Address
+      <textarea name="address" rows="3" required></textarea><br><br>
+    </label>
+
+    <label>
+      City 
+      <input type="text" name="city" required /><br><br>
+    </label>
+
+    <label>
+      Payment Mode
+      <select name="payment" required>
+        <option value="">Select payment</option>
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Credit / Debit Card</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn btn-small btn-full">
+      Confirm Order
+    </button>
+  </form>
+</div>
+  <script>
+    // URL se product + price read karo
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('pName').textContent =
+      params.get('product') || 'Selected product';
+    document.getElementById('pPrice').textContent =
+      params.get('price') || '';
+
+    // Form submit par confirmation page pe redirect
+    document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const product = params.get('product') || '';
+      const price = params.get('price') || '';
+
+      const p = encodeURIComponent(product);
+      const pr = encodeURIComponent(price);
+
+      // second page (green success) open karo
+      window.location.href = `order-confirmed.html?product=${p}&price=${pr}`;
+    });
+  </script>
+</body>
+</html>

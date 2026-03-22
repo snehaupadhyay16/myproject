@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Search Results | CarDealer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-search">
+  <header class="navbar">
+    <div class="logo">CarDealer</div>
+    <form class="top-search" onsubmit="event.preventDefault(); performSearch(document.getElementById('globalSearch').value.trim())">
+      <div class="top-search-inner">
+        <span class="top-search-icon">🔍</span>
+        <input
+          type="text"
+          id="globalSearch"
+          placeholder="Search cars or accessories"
+        />
+      </div>
+    </form>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-link">
+        <span class="cart-icon">🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn">Register</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>Search Results</h2>
+    <div id="resultsGrid" class="card-grid"></div>
+  </section>
+
+  <script type="module">
+  import { searchItems, addToCart, updateCartCount, formatCarPriceRupee } from "./script.js";
+
+  // Get search query from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const query = urlParams.get('q') || '';
+
+  // Set search input value
+  document.getElementById('globalSearch').value = query;
+
+  // Perform search and display results
+  function performSearch(searchQuery) {
+    const results = searchItems(searchQuery);
+    const resultsGrid = document.getElementById('resultsGrid');
+
+    let html = '';
+
+    // Display car results
+    if (results.cars.length > 0) {
+      html += '<h3>Cars</h3>';
+      results.cars.forEach(car => {
+        html += `
+          <article class="car-card">
+            <img src="${car.img}" alt="${car.name}" class="car-img" />
+            <h3>${car.name}</h3>
+            <p class="price">${formatCarPriceRupee(car.price)}</p>
+            <p class="meta">${car.meta}</p>
+            <button class="btn btn-small"
+                    onclick="location.href='car-details.html?id=${car.id}'">
+              View Details
+            </button>
+          </article>
+        `;
+      });
+    }
+
+    // Display accessory results
+    if (results.accessories.length > 0) {
+      html += '<h3>Accessories</h3>';
+      results.accessories.forEach(acc => {
+        html += `
+          <article class="car-card">
+            <img src="${acc.img}" alt="${acc.name}" class="car-img" />
+            <h3>${acc.name}</h3>
+            <p class="price">${acc.price}</p>
+            <p class="meta">${acc.category}</p>
+            <button class="btn btn-small"
+                    onclick="addToCart('${acc.name}', '${acc.price}')">
+              Add to Cart
+            </button>
+          </article>
+        `;
+      });
+    }
+
+    if (results.cars.length === 0 && results.accessories.length === 0) {
+      html = '<p>No results found for "' + searchQuery + '"</p>';
+    }
+
+    resultsGrid.innerHTML = html;
+  }
+
+  // Initial search
+  if (query) {
+    performSearch(query);
+  }
+
+  // Handle search input changes
+  document.getElementById('globalSearch').addEventListener('input', (e) => {
+    const newQuery = e.target.value.trim();
+    if (newQuery) {
+      performSearch(newQuery);
+    } else {
+      document.getElementById('resultsGrid').innerHTML = '<p>Enter a search term...</p>';
+    }
+  });
+
+  // Make helper functions global for inline use
+  window.performSearch = performSearch;
+  window.addToCart = addToCart;
+
+  (async function initNavbarAuth() {
+    try {
+      const { auth } = await import("./firebase.js");
+      const { onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+      onAuthStateChanged(auth, (user) => {
+        const navActions = document.querySelector(".nav-actions");
+        if (!navActions) return;
+        if (user) {
+          navActions.innerHTML = `
+            <span class="user-greeting">Hello, ${user.displayName || "User"}</span>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+              <span class="cart-icon">🛒</span>
+              <span id="cart-count" class="cart-count">0</span>
+            </a>
+            <a href="#" id="logoutBtn" class="btn btn-outline">Logout</a>
+          `;
+          document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+            e.preventDefault();
+            await signOut(auth);
+            location.reload();
+          });
+        } else {
+          navActions.innerHTML = `
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+              <span class="cart-icon">🛒</span>
+              <span id="cart-count" class="cart-count">0</span>
+            </a>
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn">Register</a>
+          `;
+        }
+        updateCartCount();
+      });
+    } catch (err) {
+      console.warn("Auth UI skipped:", err);
+    }
+  })();
+
+  updateCartCount();
+  </script>

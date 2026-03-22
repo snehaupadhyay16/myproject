@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Dealer | Login</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1>Login</h1>
+    <p class="auth-subtitle">
+      Login to manage your bookings and car listings.
+    </p>
+
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-container">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            aria-label="Show password"
+          >
+  </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-full">
+        Login
+      </button>
+    </form>
+
+    <div class="auth-extra">
+      Don’t have an account?
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module">
+  import { auth } from "./firebase.js";
+  import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const loginForm = document.getElementById('loginForm');
+  const params = new URLSearchParams(window.location.search);
+  const product = params.get('product') || 'Selected product';
+  const price = params.get('price') || '';
+  const redirect = params.get('redirect') || 'index.html';
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // already logged in, redirect instead of asking login again
+      if (redirect.includes('booking.html')) {
+        window.location.href = `${redirect}?product=${encodeURIComponent(product)}&price=${encodeURIComponent(price)}`;
+      } else {
+        window.location.href = redirect;
+      }
+    }
+  });
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const email = loginForm.email.value.trim();
+    const password = loginForm.password.value;
+
+    if (email && password) {
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        const p = encodeURIComponent(product);
+        const pr = encodeURIComponent(price);
+        if (redirect.includes('booking.html')) {
+          window.location.href = `${redirect}?product=${p}&price=${pr}`;
+        } else {
+          window.location.href = redirect;
+        }
+      } catch (error) {
+        let msg = 'Login failed. Please check your credentials.';
+        if (error.code === 'auth/user-not-found') {
+          msg = 'Email not found. Please register first.';
+        } else if (error.code === 'auth/wrong-password') {
+          msg = 'Wrong password. Please try again.';
+        } else if (error.code === 'auth/invalid-email') {
+          msg = 'Invalid email format. Please check your email.';
+        } else if (error.code === 'auth/invalid-credential') {
+          msg = 'Invalid authentication credentials. Please retry.';
+        }
+        alert(msg + ' (' + error.message + ')');
+      }
+    } else {
+      alert('Please enter email and password');
+    }
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var path = window.location.pathname;
+      if (!path.endsWith("/")) {
+        if (path.endsWith(".html")) path = path.replace(/[^/]+$/, "");
+        else path = path + "/";
+      }
+      var b = document.createElement("base");
+      b.href = window.location.origin + path;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Car Dealer | Contact</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">CarDealer</div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="exchange.html">Exchange</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+        <span class="cart-icon">🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn">Register</a>
+    </div>
+  </header>
+
+  <section class="section section-alt">
+    <h2>Contact & Test Drive</h2>
+    <p>Have a question or want to book a test drive? Send your details below.</p>
+
+    <form class="auth-form" style="max-width: 480px; margin-top: 20px;">
+      <label>
+        Name
+        <input type="text" placeholder="Full name" required />
+      </label>
+
+      <label>
+        Email
+        <input type="email" placeholder="you@example.com" required />
+      </label>
+
+      <label>
+        Phone
+        <input type="tel" placeholder="10-digit mobile" required />
+      </label>
+
+      <label>
+        Interested Car
+        <input type="text" placeholder="e.g. Tata Nexon EV" />
+      </label>
+
+      <label>
+        Message
+        <textarea rows="4" class="contact-message"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-full" style="margin-top: 10px;">
+        Submit Enquiry
+      </button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 CarDealer. All rights reserved.</p>
+  </footer>
+
+  <script type="module">
+    import { updateCartCount } from "./script.js";
+    updateCartCount();
+  </script>
+</body>
+</html>
